@@ -1,7 +1,7 @@
 {
   "appId": "tj.mymarket.app",
   "appName": "My Market",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   }
