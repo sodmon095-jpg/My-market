@@ -1,22 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a72cff"/><stop offset=".48" stop-color="#31065f"/><stop offset="1" stop-color="#10051f"/></linearGradient>
- <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8c7ff"/></linearGradient>
- <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ec6cff"/><stop offset="1" stop-color="#7200e8"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bd43ff"/><stop offset=".34" stop-color="#4a087f"/><stop offset="1" stop-color="#10051f"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3a6"/><stop offset=".35" stop-color="#ffc52e"/><stop offset=".7" stop-color="#c77a00"/><stop offset="1" stop-color="#fff0a1"/></linearGradient>
+ <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#f3eaff"/><stop offset="1" stop-color="#c8a9ff"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f16cff"/><stop offset=".48" stop-color="#9d20ff"/><stop offset="1" stop-color="#4300a8"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="shine"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect x="12" y="12" width="488" height="488" rx="112" fill="url(#bg)"/>
-<path d="M54 225C100 100 230 42 356 86" fill="none" stroke="#c84aff" stroke-width="8" opacity=".7" filter="url(#glow)"/>
-<path d="M104 292c-5-14 0-30 13-42l54-48 33 29-53 74c-15 20-39 16-47-13z" fill="url(#violet)"/>
-<path d="M175 178h173l27 213H153z" fill="url(#bag)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path d="M221 182v-30c0-57 82-57 82 0v30" fill="none" stroke="url(#violet)" stroke-width="19" stroke-linecap="round"/>
-<path d="M211 286l47-65 38 46 35-45" fill="none" stroke="url(#violet)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M199 321c44-26 93-27 144-3" fill="none" stroke="#9d27ef" stroke-width="10" stroke-linecap="round"/>
-<rect x="310" y="300" width="133" height="112" rx="34" fill="url(#violet)" stroke="#e8c9ff" stroke-width="7"/>
-<path d="M337 333h17l11 45h55l14-34h-73" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="376" cy="393" r="7" fill="#fff"/><circle cx="414" cy="393" r="7" fill="#fff"/>
-<path d="M20 430c100 72 373 72 472 0" fill="none" stroke="#ff2e69" stroke-width="24"/>
-<path d="M20 448c100 72 373 72 472 0" fill="none" stroke="#fff" stroke-width="24"/>
-<path d="M20 466c100 72 373 72 472 0" fill="none" stroke="#12b65a" stroke-width="24"/>
-<path d="M256 432l8 16 18 2-13 12 4 18-17-9-16 9 3-18-13-12 18-2z" fill="#ffca38"/>
+<rect x="9" y="9" width="494" height="494" rx="112" fill="#080313" stroke="url(#gold)" stroke-width="9"/>
+<rect x="22" y="22" width="468" height="468" rx="99" fill="url(#bg)" stroke="#d05aff" stroke-width="3"/>
+<path d="M50 260C82 91 270 37 425 115" fill="none" stroke="#d84bff" stroke-width="9" opacity=".75" filter="url(#shine)"/>
+<path d="M68 305C132 190 333 161 443 248" fill="none" stroke="url(#gold)" stroke-width="7" opacity=".9"/>
+<ellipse cx="256" cy="311" rx="179" ry="45" fill="#080313" opacity=".45" filter="url(#shadow)"/>
+<!-- shopping bag -->
+<path d="M157 164Q157 143 180 143H339Q360 143 364 165L393 351Q397 376 370 376H143Q117 376 122 350Z" fill="url(#bag)" stroke="#fff" stroke-width="7"/>
+<path d="M207 153V117C207 46 307 46 307 117V153" fill="none" stroke="#7b14d5" stroke-width="24" stroke-linecap="round"/>
+<path d="M207 153V117C207 46 307 46 307 117V153" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<!-- crown -->
+<path d="M240 190l-13-18-12 18-17-8 8 27h93l8-27-17 8-12-18-13 18-12-20z" fill="url(#gold)" stroke="#a65b00" stroke-width="3"/>
+<circle cx="215" cy="171" r="5" fill="#fff0a1"/><circle cx="240" cy="166" r="5" fill="#fff0a1"/><circle cx="268" cy="166" r="5" fill="#fff0a1"/><circle cx="293" cy="171" r="5" fill="#fff0a1"/>
+<!-- M -->
+<path d="M174 305l35-82q4-10 14-10h13l24 45 29-45h28q12 0 8 12l-29 91h-39l13-42-23 27q-8 9-17 0l-17-25-12 40h-39z" fill="url(#purple)" stroke="#5e10a6" stroke-width="3"/>
+<path d="M165 324Q251 281 349 299" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<!-- cart badge -->
+<rect x="317" y="291" width="130" height="102" rx="30" fill="url(#purple)" stroke="url(#gold)" stroke-width="5"/>
+<path d="M341 320h14l10 42h54l13-32h-70" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="376" cy="377" r="7" fill="#fff"/><circle cx="414" cy="377" r="7" fill="#fff"/>
+<!-- title -->
+<text x="256" y="429" text-anchor="middle" font-family="Arial,sans-serif" font-size="47" font-weight="900" fill="#fff">My <tspan fill="url(#gold)">Market</tspan></text>
+<!-- tricolor ribbon -->
+<path d="M27 447Q140 410 256 444Q372 478 485 440V478Q372 512 256 481Q140 450 27 486Z" fill="#c90032"/>
+<path d="M27 460Q140 423 256 457Q372 491 485 453V477Q372 510 256 480Q140 449 27 485Z" fill="#fff"/>
+<path d="M27 481Q140 450 256 480Q372 510 485 477V490Q372 520 256 493Q140 463 27 497Z" fill="#078c45"/>
+<path d="M256 454l7 13 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="url(#gold)"/>
 </svg>
