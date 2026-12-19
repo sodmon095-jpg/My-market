@@ -1,0 +1,43 @@
+name: Build My Market iOS Simulator App
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-ios-simulator:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install
+      - name: Prepare web assets
+        run: |
+          mkdir -p www/assets
+          cp index.html config.js manifest.webmanifest sw.js www/
+          cp assets/mymarket-wordmark.svg assets/mymarket-icon.svg www/assets/
+      - name: Add iOS platform
+        run: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap sync ios
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath /tmp/MyMarketDerivedData \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator app
+        run: |
+          cd /tmp/MyMarketDerivedData/Build/Products/Debug-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent App.app "$GITHUB_WORKSPACE/MyMarket-iOS-Simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-market-ios-simulator
+          path: MyMarket-iOS-Simulator.zip
