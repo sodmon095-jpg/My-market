@@ -67,7 +67,7 @@ begin
     group by (x->>'product_id')::uuid
     order by (x->>'product_id')::uuid
   loop
-    if v_item.quantity < 1 or v_item.quantity > 99 then
+    if v_item.quantity is null or v_item.quantity < 1 or v_item.quantity > 99 then
       raise exception 'Миқдори маҳсулот бояд аз 1 то 99 бошад';
     end if;
 
