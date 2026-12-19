@@ -7,6 +7,7 @@
  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
  <filter id="shine"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
+<g transform="translate(64 64) scale(0.75)">
 <rect x="9" y="9" width="494" height="494" rx="112" fill="#080313" stroke="url(#gold)" stroke-width="9"/>
 <rect x="22" y="22" width="468" height="468" rx="99" fill="url(#bg)" stroke="#d05aff" stroke-width="3"/>
 <path d="M50 260C82 91 270 37 425 115" fill="none" stroke="#d84bff" stroke-width="9" opacity=".75" filter="url(#shine)"/>
@@ -33,4 +34,5 @@
 <path d="M27 460Q140 423 256 457Q372 491 485 453V477Q372 510 256 480Q140 449 27 485Z" fill="#fff"/>
 <path d="M27 481Q140 450 256 480Q372 510 485 477V490Q372 520 256 493Q140 463 27 497Z" fill="#078c45"/>
 <path d="M256 454l7 13 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="url(#gold)"/>
+</g>
 </svg>
