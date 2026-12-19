@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8739e8"/><stop offset="1" stop-color="#321064"/></linearGradient><linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd54a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+<rect x="10" y="10" width="492" height="492" rx="112" fill="url(#bg)"/>
+<path d="M145 190h45l30 158h164l37-119H207" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="252" cy="382" r="17" fill="#fff"/><circle cx="365" cy="382" r="17" fill="#fff"/>
+<path d="M255 174v-23c0-34 52-34 52 0v23" fill="none" stroke="#ffd54a" stroke-width="15" stroke-linecap="round"/>
+<path d="M239 174h83l-8 83h-67z" fill="url(#bag)" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M342 194v-17c0-27 42-27 42 0v17" fill="none" stroke="#ef9cff" stroke-width="12" stroke-linecap="round"/>
+<path d="M331 194h65l-7 64h-52z" fill="#b45af1" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<path d="M119 285h42M108 319h53" stroke="#ffd54a" stroke-width="12" stroke-linecap="round"/>
+<text x="256" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="800" fill="#fff">MY MARKET</text>
+</svg>
