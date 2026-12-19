@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 160">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a72cff"/><stop offset="1" stop-color="#31065f"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7c22df"/><stop offset="1" stop-color="#d12de9"/></linearGradient></defs>
-<rect x="4" y="5" width="146" height="146" rx="38" fill="url(#g)"/>
-<path d="M38 48h13l13 59h60l13-45H58" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M76 47v-8c0-24 34-24 34 0v8" fill="none" stroke="#e6c5ff" stroke-width="8" stroke-linecap="round"/>
-<path d="M76 75l20-22 17 18 16-18" fill="none" stroke="#d77aff" stroke-width="9" stroke-linecap="round"/>
-<text x="174" y="91" font-family="Arial,sans-serif" font-size="69" font-weight="800" fill="#281044">My <tspan fill="url(#t)">Market</tspan></text>
-<rect x="177" y="108" width="328" height="38" rx="19" fill="#f1e8ff"/>
-<text x="341" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#5c2397">МАГОЗАИ ОНЛАЙН</text>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a1"/><stop offset=".5" stop-color="#d99100"/><stop offset="1" stop-color="#ffc83d"/></linearGradient><linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8c24e8"/><stop offset="1" stop-color="#36056e"/></linearGradient></defs>
+<rect x="3" y="3" width="154" height="154" rx="38" fill="url(#purple)" stroke="url(#gold)" stroke-width="4"/>
+<path d="M38 48h15l13 59h61l13-46H58" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 47v-8c0-24 34-24 34 0v8" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+<path d="M76 75l20-22 17 18 16-18" fill="none" stroke="#e7b5ff" stroke-width="9" stroke-linecap="round"/>
+<text x="177" y="86" font-family="Arial,sans-serif" font-size="69" font-weight="900" fill="#2b1242">My <tspan fill="url(#purple)">Market</tspan></text>
+<rect x="180" y="105" width="348" height="42" rx="21" fill="#f6efff" stroke="url(#gold)" stroke-width="2"/>
+<text x="354" y="134" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="800" fill="#56208e">МАГОЗАИ ОНЛАЙН</text>
 </svg>
