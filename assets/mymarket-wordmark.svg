@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8739e8"/><stop offset="1" stop-color="#321064"/></linearGradient></defs>
+<rect x="2" y="2" width="146" height="146" rx="34" fill="url(#g)"/>
+<path d="M35 48h15l13 62h62l14-48H58" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="124" r="6" fill="#fff"/><circle cx="118" cy="124" r="6" fill="#fff"/><path d="M79 43v-8c0-18 28-18 28 0v8" fill="none" stroke="#ffd54a" stroke-width="7" stroke-linecap="round"/><path d="M73 43h41l-4 42H77z" fill="#ffb31a"/>
+<text x="170" y="91" font-family="Arial,sans-serif" font-size="66" font-weight="800" fill="#6536c9">My <tspan fill="#f0a500">Market</tspan></text><path d="M174 116q170 18 382 0" fill="none" stroke="#f0b51b" stroke-width="7" stroke-linecap="round"/>
+</svg>
