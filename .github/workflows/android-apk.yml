@@ -59,9 +59,14 @@ jobs:
           mkdir -p android/app/src/main/res/drawable
           cp /tmp/mymarket-icon.png android/app/src/main/res/drawable/ic_launcher_foreground.png
           if [ -f android/app/src/main/res/values/colors.xml ]; then
-            if grep -q 'name="ic_launcher_background"' android/app/src/main/res/values/colors.xml; then
-              sed -i 's#<color name="ic_launcher_background">[^<]*</color>#<color name="ic_launcher_background">#4b1b88</color>#' android/app/src/main/res/values/colors.xml
-            fi
+            python3 - <<'PY'
+            from pathlib import Path
+            import re
+            p = Path('android/app/src/main/res/values/colors.xml')
+            s = p.read_text()
+            s = re.sub(r'<color name="ic_launcher_background">[^<]*</color>', '<color name="ic_launcher_background">#4b1b88</color>', s)
+            p.write_text(s)
+            PY
           fi
 
       - name: Validate application JavaScript
