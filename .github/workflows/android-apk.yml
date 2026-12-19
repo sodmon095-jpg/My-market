@@ -32,8 +32,8 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www/assets
-          cp index.html config.js www/
-          cp assets/mymarket-wordmark.svg www/assets/
+          cp index.html config.js manifest.webmanifest sw.js www/
+          cp assets/mymarket-wordmark.svg assets/mymarket-icon.svg www/assets/
 
 
       - name: Add Android platform if missing
