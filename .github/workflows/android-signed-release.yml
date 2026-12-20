@@ -17,11 +17,9 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           test -n "$KEYSTORE_B64" || { echo "::error::Missing ANDROID_KEYSTORE_BASE64"; exit 1; }
           test -n "$STORE_PASSWORD" || { echo "::error::Missing ANDROID_KEYSTORE_PASSWORD"; exit 1; }
-          test -n "$KEY_PASSWORD" || { echo "::error::Missing ANDROID_KEY_PASSWORD"; exit 1; }
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -89,7 +87,6 @@ jobs:
         env:
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cat > "$RUNNER_TEMP/signing.init.gradle" <<'GRADLE'
           gradle.projectsEvaluated {
@@ -101,7 +98,7 @@ jobs:
                       storeFile new File(System.getenv('RUNNER_TEMP'), 'signing/my-market-upload.jks')
                       storePassword System.getenv('STORE_PASSWORD')
                       keyAlias 'mymarket-upload'
-                      keyPassword System.getenv('KEY_PASSWORD')
+                      keyPassword System.getenv('STORE_PASSWORD')
                     }
                   }
                   buildTypes {
@@ -132,7 +129,6 @@ jobs:
         env:
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
