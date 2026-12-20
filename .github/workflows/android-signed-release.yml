@@ -86,7 +86,6 @@ jobs:
       - name: Configure Gradle release signing
         env:
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           cat > "$RUNNER_TEMP/signing.init.gradle" <<'GRADLE'
           gradle.projectsEvaluated {
