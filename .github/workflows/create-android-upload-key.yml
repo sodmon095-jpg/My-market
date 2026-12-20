@@ -1,0 +1,67 @@
+name: Create My Market Android Upload Key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create-upload-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate password secrets
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$STORE_PASSWORD" || { echo "::error::Add ANDROID_KEYSTORE_PASSWORD in repository Actions secrets first."; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "::error::Add ANDROID_KEY_PASSWORD in repository Actions secrets first."; exit 1; }
+          if [ "$STORE_PASSWORD" = "$KEY_PASSWORD" ]; then
+            echo "::error::Use two different passwords."
+            exit 1
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Generate encrypted upload keystore
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p output
+          keytool -genkeypair -v \
+            -keystore output/my-market-upload.jks \
+            -storetype JKS \
+            -storepass "$STORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -alias mymarket-upload \
+            -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=My Market, OU=Android, O=My Market, L=Vahdat, ST=Tajikistan, C=TJ"
+          base64 -w 0 output/my-market-upload.jks > output/ANDROID_KEYSTORE_BASE64.txt
+          printf '\n' >> output/ANDROID_KEYSTORE_BASE64.txt
+          cat > output/README.txt <<'TXT'
+          My Market Android upload key
+          Alias: mymarket-upload
+
+          Keep my-market-upload.jks and both passwords private.
+          Copy the full one-line content of ANDROID_KEYSTORE_BASE64.txt into
+          GitHub Actions secret ANDROID_KEYSTORE_BASE64.
+          Do not commit either file to the repository.
+          TXT
+
+      - name: Upload encrypted key package
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-market-upload-key-private
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Remove temporary key files
+        if: always()
+        run: rm -rf output
